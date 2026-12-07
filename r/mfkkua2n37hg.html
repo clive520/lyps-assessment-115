@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>115年度 鹿陽國小 個人學力檢測成績單（08號）</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --adv: #059669;
+      --adv-bg: #ecfdf5;
+      --adv-bd: #a7f3d0;
+      --bas: #d97706;
+      --bas-bg: #fffbeb;
+      --bas-bd: #fde68a;
+      --imp: #e11d48;
+      --imp-bg: #fff1f2;
+      --imp-bd: #fecdd3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Helvetica Neue", Arial, sans-serif;
+      background: #f1f5f9;
+      color: var(--slate-800);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 1rem 1rem 3rem;
+    }
+    .report-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: white;
+      border-radius: 0.75rem;
+      padding: 1.5rem 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.15);
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .school-label {
+      font-size: 0.85rem;
+      color: #bfdbfe;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .report-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-top: 0.2rem;
+    }
+    .student-banner {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.25rem;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+    .student-banner strong {
+      color: #ffffff;
+    }
+    .print-btn {
+      background: rgba(255,255,255,0.16);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 0.45rem 0.85rem;
+      border-radius: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: rgba(255,255,255,0.28); }
+    .card {
+      background: white;
+      border-radius: 0.75rem;
+      border: 1px solid var(--slate-200);
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+    }
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+    .kpi-card {
+      border-radius: 0.6rem;
+      padding: 1rem;
+      border: 1px solid var(--slate-200);
+    }
+    .kpi-chi { background: #eff6ff; border-color: #bfdbfe; }
+    .kpi-mat { background: #fffbeb; border-color: #fde68a; }
+    .kpi-eng { background: #faf5ff; border-color: #e9d5ff; }
+    .kpi-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .kpi-score {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 0.25rem 0;
+      line-height: 1.2;
+    }
+    .kpi-pr {
+      font-size: 0.82rem;
+      color: var(--slate-600);
+    }
+    .kpi-compare {
+      margin-top: 0.6rem;
+      padding-top: 0.5rem;
+      border-top: 1px dashed rgba(0,0,0,0.1);
+      font-size: 0.78rem;
+      color: var(--slate-600);
+      display: flex;
+      justify-content: space-between;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .badge-adv { background: var(--adv-bg); color: var(--adv); border: 1px solid var(--adv-bd); }
+    .badge-bas { background: var(--bas-bg); color: var(--bas); border: 1px solid var(--bas-bd); }
+    .badge-imp { background: var(--imp-bg); color: var(--imp); border: 1px solid var(--imp-bd); }
+
+    .tabs {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 0.35rem 0.8rem;
+      border-radius: 0.4rem;
+      border: 1px solid var(--slate-300);
+      background: white;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--slate-700);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .radar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .dim-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+    @media (max-width: 520px) {
+      .dim-grid { grid-template-columns: 1fr; }
+    }
+    .dim-item {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 0.4rem;
+      padding: 0.45rem 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+    .wrong-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .wrong-row {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-radius: 0.4rem;
+      padding: 0.5rem 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      font-size: 0.84rem;
+    }
+    .advice-box {
+      background: #f0fdf4;
+      border-left: 4px solid #059669;
+      padding: 1rem;
+      border-radius: 0.4rem;
+      font-size: 0.92rem;
+      color: var(--slate-800);
+    }
+    .guide-box {
+      background: var(--slate-50);
+      border-radius: 0.5rem;
+      padding: 0.85rem 1rem;
+      font-size: 0.82rem;
+      color: var(--slate-600);
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--slate-500);
+      margin-top: 1.5rem;
+    }
+    @media print {
+      body { background: white; }
+      .container { max-width: 100%; padding: 0; }
+      .no-print { display: none !important; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="report-header">
+      <div class="header-top">
+        <div>
+          <div class="school-label">臺中市鹿陽國民小學 ｜ 115年度學生學習能力檢測</div>
+          <div class="report-title">學生個人學力檢測診斷成績單</div>
+        </div>
+        <button class="print-btn no-print" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
+      </div>
+      <div class="student-banner">
+        <span>班級：<strong>501班（現601班）</strong></span>
+        <span>座號：<strong>08 號學生（男）</strong></span>
+        <span>導師：<strong>高志賢 老師</strong></span>
+      </div>
+    </div>
+
+    <!-- Three Subject Overview -->
+    <div class="card">
+      <div class="card-title">
+        <span>📊 三科成績總覽與常模比較</span>
+      </div>
+      <div class="kpi-grid" id="kpi-grid"></div>
+    </div>
+
+    <!-- Dimension Radar Chart -->
+    <div class="card">
+      <div class="card-title">
+        <span>🎯 學科能力向度分析（個人 vs 班級平均）</span>
+        <div class="tabs no-print" id="radar-tabs">
+          <button class="tab-btn active" onclick="switchSub('國語文', this)">國語文</button>
+          <button class="tab-btn" onclick="switchSub('數學', this)">數學</button>
+          <button class="tab-btn" onclick="switchSub('英語文', this)">英語文</button>
+        </div>
+      </div>
+      <div class="radar-wrap" id="radar-container"></div>
+    </div>
+
+    <!-- Wrong Items -->
+    <div class="card">
+      <div class="card-title">
+        <span>📝 錯題檢核與訂正參考</span>
+        <div class="tabs no-print" id="wrong-tabs">
+          <button class="tab-btn active" onclick="switchWrongSub('國語文', this)">國語文</button>
+          <button class="tab-btn" onclick="switchWrongSub('數學', this)">數學</button>
+          <button class="tab-btn" onclick="switchWrongSub('英語文', this)">英語文</button>
+        </div>
+      </div>
+      <div id="wrong-container"></div>
+    </div>
+
+    <!-- Teacher Advice -->
+    <div class="card">
+      <div class="card-title"><span>👨‍🏫 導師的話與家長陪伴建議</span></div>
+      <div class="advice-box" id="advice-box"></div>
+    </div>
+
+    <!-- Guide -->
+    <div class="card">
+      <div class="card-title"><span>💡 成績單指標小百科（給家長的閱讀說明）</span></div>
+      <div class="guide-box">
+        <p style="margin-bottom:0.4rem;"><strong>1. 什麼是 PR 值（百分等級）？</strong><br>
+        PR 值代表孩子在臺中市全體受測五年級學生中的相對位置。例如 <strong>PR 75</strong>，表示孩子的表現勝過全臺中市約 <strong>75%</strong> 的同年級學生。</p>
+        <p><strong>2. 等級評定標準說明：</strong><br>
+        • <span class="badge badge-adv">精熟</span>：能精通該科核心素養，並具備良好的推理與應用能力。<br>
+        • <span class="badge badge-bas">基礎</span>：已掌握該年級應具備的核心基本概念與能力。<br>
+        • <span class="badge badge-imp">待加強</span>：部分基礎概念尚未穩固，建議多加複習並搭配教師引導補強。</p>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      測驗統計單位：國立臺中教育大學 測驗統計與適性學習研究中心 ｜ 鹿陽國小 601 班導師高志賢製
+    </div>
+  </div>
+
+  <script>
+    const DATA = {"school_name": "臺中市鹿陽國小", "class_name": "501班（現601班）", "teacher_name": "高志賢", "student": {"seat": "08", "name": "08號學生", "gender": "男", "subjects": {"國語文": {"score": 100, "pr_city": 99, "pr_total": 99, "level": "精熟", "dimensions": {"形音知識": 100, "字詞知識": 100, "語法知識": 100, "修辭知識": 100, "章法知識": 100, "文體知識": 100, "字詞理解": 100, "句子理解": 100, "段落理解": 100, "篇章理解": 100}, "items": [{"q": 1, "ans": "4", "key": "4", "correct": true, "dims": ["形音知識"]}, {"q": 2, "ans": "1", "key": "1", "correct": true, "dims": ["形音知識"]}, {"q": 3, "ans": "2", "key": "2", "correct": true, "dims": ["形音知識"]}, {"q": 4, "ans": "4", "key": "4", "correct": true, "dims": ["字詞知識"]}, {"q": 5, "ans": "3", "key": "3", "correct": true, "dims": ["字詞知識"]}, {"q": 6, "ans": "1", "key": "1", "correct": true, "dims": ["語法知識"]}, {"q": 7, "ans": "4", "key": "4", "correct": true, "dims": ["語法知識"]}, {"q": 8, "ans": "2", "key": "2", "correct": true, "dims": ["修辭知識"]}, {"q": 9, "ans": "1", "key": "1", "correct": true, "dims": ["語法知識"]}, {"q": 10, "ans": "3", "key": "3", "correct": true, "dims": ["語法知識"]}, {"q": 11, "ans": "3", "key": "3", "correct": true, "dims": ["文體知識"]}, {"q": 12, "ans": "4", "key": "4", "correct": true, "dims": ["語法知識"]}, {"q": 13, "ans": "2", "key": "2", "correct": true, "dims": ["修辭知識"]}, {"q": 14, "ans": "1", "key": "1", "correct": true, "dims": ["章法知識"]}, {"q": 15, "ans": "4", "key": "4", "correct": true, "dims": ["字詞理解"]}, {"q": 16, "ans": "1", "key": "1", "correct": true, "dims": ["字詞理解"]}, {"q": 17, "ans": "3", "key": "3", "correct": true, "dims": ["字詞理解"]}, {"q": 18, "ans": "2", "key": "2", "correct": true, "dims": ["句子理解"]}, {"q": 19, "ans": "1", "key": "1", "correct": true, "dims": ["句子理解"]}, {"q": 20, "ans": "2", "key": "2", "correct": true, "dims": ["段落理解"]}, {"q": 21, "ans": "1", "key": "1", "correct": true, "dims": ["段落理解"]}, {"q": 22, "ans": "2", "key": "2", "correct": true, "dims": ["篇章理解"]}, {"q": 23, "ans": "4", "key": "4", "correct": true, "dims": ["篇章理解"]}, {"q": 24, "ans": "4", "key": "4", "correct": true, "dims": ["篇章理解"]}, {"q": 25, "ans": "2", "key": "2", "correct": true, "dims": ["篇章理解"]}, {"q": 26, "ans": "3", "key": "3", "correct": true, "dims": ["篇章理解"]}, {"q": 27, "ans": "3", "key": "3", "correct": true, "dims": ["篇章理解"]}, {"q": 28, "ans": "2", "key": "2", "correct": true, "dims": ["篇章理解"]}, {"q": 29, "ans": "1", "key": "1", "correct": true, "dims": ["篇章理解"]}, {"q": 30, "ans": "3", "key": "3", "correct": true, "dims": ["篇章理解"]}]}, "數學": {"score": 100, "pr_city": 99, "pr_total": 99, "level": "精熟", "dimensions": {"數與計算": 100, "量與實測": 100, "空間與形狀": 100, "資料與不確定性": 100, "關係": 100, "概念理解": 100, "程序執行": 100, "解題思考": 100}, "items": [{"q": 1, "ans": "4", "key": "4", "correct": true, "dims": ["資料與不確定性", "概念理解"]}, {"q": 2, "ans": "2", "key": "2", "correct": true, "dims": ["關係", "概念理解"]}, {"q": 3, "ans": "3", "key": "3", "correct": true, "dims": ["數與計算", "程序執行"]}, {"q": 4, "ans": "1", "key": "1", "correct": true, "dims": ["空間與形狀", "概念理解"]}, {"q": 5, "ans": "4", "key": "4", "correct": true, "dims": ["數與計算", "程序執行"]}, {"q": 6, "ans": "3", "key": "3", "correct": true, "dims": ["數與計算", "程序執行"]}, {"q": 7, "ans": "1", "key": "1", "correct": true, "dims": ["空間與形狀", "解題思考"]}, {"q": 8, "ans": "3", "key": "3", "correct": true, "dims": ["關係", "程序執行"]}, {"q": 9, "ans": "2", "key": "2", "correct": true, "dims": ["空間與形狀", "概念理解"]}, {"q": 10, "ans": "3", "key": "3", "correct": true, "dims": ["數與計算", "概念理解"]}, {"q": 11, "ans": "2", "key": "2", "correct": true, "dims": ["關係", "概念理解"]}, {"q": 12, "ans": "4", "key": "4", "correct": true, "dims": ["空間與形狀", "解題思考"]}, {"q": 13, "ans": "2", "key": "2", "correct": true, "dims": ["關係", "概念理解"]}, {"q": 14, "ans": "4", "key": "4", "correct": true, "dims": ["關係", "概念理解"]}, {"q": 15, "ans": "1", "key": "1", "correct": true, "dims": ["數與計算", "概念理解"]}, {"q": 16, "ans": "4", "key": "4", "correct": true, "dims": ["數與計算", "程序執行"]}, {"q": 17, "ans": "2", "key": "2", "correct": true, "dims": ["數與計算", "概念理解"]}, {"q": 18, "ans": "3", "key": "3", "correct": true, "dims": ["量與實測", "程序執行"]}, {"q": 19, "ans": "4", "key": "4", "correct": true, "dims": ["數與計算", "程序執行"]}, {"q": 20, "ans": "2", "key": "2", "correct": true, "dims": ["數與計算", "概念理解"]}, {"q": 21, "ans": "3", "key": "3", "correct": true, "dims": ["空間與形狀", "概念理解"]}, {"q": 22, "ans": "1", "key": "1", "correct": true, "dims": ["數與計算", "程序執行"]}, {"q": 23, "ans": "1", "key": "1", "correct": true, "dims": ["數與計算", "概念理解"]}, {"q": 24, "ans": "1", "key": "1", "correct": true, "dims": ["空間與形狀", "程序執行"]}, {"q": 25, "ans": "2", "key": "2", "correct": true, "dims": ["量與實測", "程序執行"]}]}, "英語文": {"score": 97, "pr_city": 85, "pr_total": 85, "level": "精熟", "dimensions": {"聽力-語音聽辨": 100, "聽力-辭彙聽辨": 100, "聽力-教室生活辭句理解與回應": 100, "聽力-文化節慶理解": 50, "閱讀能力-字詞辨識": 100, "閱讀能力-句子理解": 100, "閱讀能力-短文與對話理解": 100, "閱讀能力-文化節慶理解": 100}, "items": [{"q": 1, "ans": "4", "key": "4", "correct": true, "dims": ["聽力-語音聽辨"]}, {"q": 2, "ans": "2", "key": "2", "correct": true, "dims": ["聽力-語音聽辨"]}, {"q": 3, "ans": "4", "key": "4", "correct": true, "dims": ["聽力-辭彙聽辨"]}, {"q": 4, "ans": "4", "key": "4", "correct": true, "dims": ["聽力-辭彙聽辨"]}, {"q": 5, "ans": "4", "key": "4", "correct": true, "dims": ["聽力-辭彙聽辨"]}, {"q": 6, "ans": "1", "key": "1", "correct": true, "dims": ["聽力-辭彙聽辨"]}, {"q": 7, "ans": "4", "key": "4", "correct": true, "dims": ["聽力-教室生活辭句理解與回應"]}, {"q": 8, "ans": "1", "key": "1", "correct": true, "dims": ["聽力-教室生活辭句理解與回應"]}, {"q": 9, "ans": "2", "key": "2", "correct": true, "dims": ["聽力-教室生活辭句理解與回應"]}, {"q": 10, "ans": "1", "key": "1", "correct": true, "dims": ["聽力-教室生活辭句理解與回應"]}, {"q": 11, "ans": "2", "key": "2", "correct": true, "dims": ["聽力-教室生活辭句理解與回應"]}, {"q": 12, "ans": "2", "key": "2", "correct": true, "dims": ["聽力-文化節慶理解"]}, {"q": 13, "ans": "1", "key": "2", "correct": false, "dims": ["聽力-文化節慶理解"]}, {"q": 14, "ans": "2", "key": "2", "correct": true, "dims": ["聽力-教室生活辭句理解與回應"]}, {"q": 15, "ans": "3", "key": "3", "correct": true, "dims": ["聽力-教室生活辭句理解與回應"]}, {"q": 16, "ans": "2", "key": "2", "correct": true, "dims": ["閱讀能力-字詞辨識"]}, {"q": 17, "ans": "1", "key": "1", "correct": true, "dims": ["閱讀能力-字詞辨識"]}, {"q": 18, "ans": "1", "key": "1", "correct": true, "dims": ["閱讀能力-字詞辨識"]}, {"q": 19, "ans": "1", "key": "1", "correct": true, "dims": ["閱讀能力-字詞辨識"]}, {"q": 20, "ans": "4", "key": "4", "correct": true, "dims": ["閱讀能力-句子理解"]}, {"q": 21, "ans": "1", "key": "1", "correct": true, "dims": ["閱讀能力-句子理解"]}, {"q": 22, "ans": "4", "key": "4", "correct": true, "dims": ["閱讀能力-句子理解"]}, {"q": 23, "ans": "2", "key": "2", "correct": true, "dims": ["閱讀能力-句子理解"]}, {"q": 24, "ans": "3", "key": "3", "correct": true, "dims": ["閱讀能力-文化節慶理解"]}, {"q": 25, "ans": "3", "key": "3", "correct": true, "dims": ["閱讀能力-句子理解"]}, {"q": 26, "ans": "3", "key": "3", "correct": true, "dims": ["閱讀能力-句子理解"]}, {"q": 27, "ans": "3", "key": "3", "correct": true, "dims": ["閱讀能力-短文與對話理解"]}, {"q": 28, "ans": "3", "key": "3", "correct": true, "dims": ["閱讀能力-句子理解"]}, {"q": 29, "ans": "4", "key": "4", "correct": true, "dims": ["閱讀能力-句子理解"]}, {"q": 30, "ans": "3", "key": "3", "correct": true, "dims": ["閱讀能力-短文與對話理解"]}, {"q": 31, "ans": "2", "key": "2", "correct": true, "dims": ["閱讀能力-短文與對話理解"]}, {"q": 32, "ans": "1", "key": "1", "correct": true, "dims": ["閱讀能力-短文與對話理解"]}, {"q": 33, "ans": "4", "key": "4", "correct": true, "dims": ["閱讀能力-文化節慶理解"]}, {"q": 34, "ans": "3", "key": "3", "correct": true, "dims": ["閱讀能力-短文與對話理解"]}, {"q": 35, "ans": "1", "key": "1", "correct": true, "dims": ["閱讀能力-短文與對話理解"]}]}}, "group": "拔尖加深組", "tags": ["三科全精熟", "綜合學力卓越", "高階思維"], "advice": "三科表現極為優異，學力結構全面扎實。建議在六年級提供跨領域專題、高階科普閱讀及競賽型數學挑戰，以維持自主探究之熱忱。"}, "parent_advice": "貴子弟本次在國語、數學、英語三科皆達到「精熟」等級，整體學力表現非常亮眼！建議家長在日常生活中可多鼓勵孩子進行跨領域科普閱讀或挑戰進階邏輯思考題，培養自主探究的習慣與閱讀深度。", "benchmarks": {"國語文": {"overall": {"total": 71, "city": 70, "school": 76, "class": 76}, "dimensions": {"形音知識": {"class": 78, "city": 66, "count": 3}, "字詞知識": {"class": 79, "city": 76, "count": 2}, "語法知識": {"class": 70, "city": 64, "count": 5}, "修辭知識": {"class": 81, "city": 77, "count": 2}, "章法知識": {"class": 48, "city": 52, "count": 1}, "文體知識": {"class": 90, "city": 85, "count": 1}, "字詞理解": {"class": 92, "city": 89, "count": 3}, "句子理解": {"class": 74, "city": 73, "count": 2}, "段落理解": {"class": 74, "city": 78, "count": 2}, "篇章理解": {"class": 75, "city": 64, "count": 9}}}, "數學": {"overall": {"total": 52, "city": 51, "school": 58, "class": 58}, "dimensions": {"數與計算": {"class": 55, "city": 47, "count": 11}, "量與實測": {"class": 40, "city": 33, "count": 2}, "空間與形狀": {"class": 58, "city": 48, "count": 6}, "資料與不確定性": {"class": 95, "city": 92, "count": 1}, "關係": {"class": 66, "city": 61, "count": 5}, "概念理解": {"class": 59, "city": 55, "count": 13}, "程序執行": {"class": 52, "city": 44, "count": 10}, "解題思考": {"class": 81, "city": 56, "count": 2}}}, "英語文": {"overall": {"total": 78, "city": 78, "school": 85, "class": 85}, "dimensions": {"聽力-語音聽辨": {"class": 81, "city": 71, "count": 2}, "聽力-辭彙聽辨": {"class": 89, "city": 90, "count": 4}, "聽力-教室生活辭句理解與回應": {"class": 84, "city": 77, "count": 7}, "聽力-文化節慶理解": {"class": 83, "city": 73, "count": 2}, "閱讀能力-字詞辨識": {"class": 90, "city": 88, "count": 4}, "閱讀能力-句子理解": {"class": 82, "city": 73, "count": 8}, "閱讀能力-短文與對話理解": {"class": 87, "city": 75, "count": 6}, "閱讀能力-文化節慶理解": {"class": 81, "city": 68, "count": 2}}}}};
+    const stu = DATA.student;
+    const bm = DATA.benchmarks;
+
+    function levelBadge(lvl) {
+      if (lvl === '精熟') return '<span class="badge badge-adv">精熟</span>';
+      if (lvl === '基礎') return '<span class="badge badge-bas">基礎</span>';
+      return '<span class="badge badge-imp">待加強</span>';
+    }
+
+    function renderKPI() {
+      const configs = [
+        { key: '國語文', cls: 'kpi-chi', color: '#1e3a8a' },
+        { key: '數學', cls: 'kpi-mat', color: '#92400e' },
+        { key: '英語文', cls: 'kpi-eng', color: '#581c87' }
+      ];
+      let html = '';
+      configs.forEach(c => {
+        const s = stu.subjects[c.key];
+        const b = bm[c.key].overall;
+        html += `
+          <div class="kpi-card ${c.cls}">
+            <div class="kpi-head">
+              <span style="color:${c.color};">${c.key}</span>
+              ${levelBadge(s.level)}
+            </div>
+            <div class="kpi-score" style="color:${c.color};">${s.score}%</div>
+            <div class="kpi-pr">
+              臺中市 PR：<strong>${s.pr_city}</strong>（勝過 ${s.pr_city}% 同儕）
+            </div>
+            <div class="kpi-compare">
+              <span>班平均：<strong>${b.class}%</strong></span>
+              <span>臺中市平均：<strong>${b.city}%</strong></span>
+            </div>
+          </div>
+        `;
+      });
+      document.getElementById('kpi-grid').innerHTML = html;
+    }
+
+    function switchSub(sub, btn) {
+      document.querySelectorAll('#radar-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderRadar(sub);
+    }
+
+    function renderRadar(sub) {
+      const container = document.getElementById('radar-container');
+      const dims = bm[sub].dimensions;
+      const dimKeys = Object.keys(dims);
+      const totalAxes = dimKeys.length;
+
+      const width = 340, height = 300, cx = 170, cy = 150, r = 90;
+      const angleSlice = (Math.PI * 2) / totalAxes;
+
+      let svg = `<svg width="100%" style="max-width:340px;" viewBox="0 0 ${width} ${height}">`;
+      [0.2, 0.4, 0.6, 0.8, 1.0].forEach(level => {
+        const lr = r * level;
+        let pts = [];
+        for (let i = 0; i < totalAxes; i++) {
+          const ang = angleSlice * i - Math.PI / 2;
+          pts.push(`${(cx + lr * Math.cos(ang)).toFixed(1)},${(cy + lr * Math.sin(ang)).toFixed(1)}`);
+        }
+        svg += `<polygon points="${pts.join(' ')}" fill="none" stroke="#e2e8f0" stroke-width="1"/>`;
+        svg += `<text x="${cx + 4}" y="${cy - lr + 3}" font-size="8" fill="#94a3b8">${Math.round(level*100)}%</text>`;
+      });
+
+      dimKeys.forEach((dname, i) => {
+        const ang = angleSlice * i - Math.PI / 2;
+        svg += `<line x1="${cx}" y1="${cy}" x2="${cx + r * Math.cos(ang)}" y2="${cy + r * Math.sin(ang)}" stroke="#e2e8f0" stroke-width="1"/>`;
+        const lx = cx + (r + 22) * Math.cos(ang);
+        const ly = cy + (r + 16) * Math.sin(ang);
+        const shortName = dname.length > 6 ? dname.substring(0, 5) + '..' : dname;
+        svg += `<text x="${lx}" y="${ly}" font-size="9" text-anchor="middle" dominant-baseline="middle" fill="#475569" font-weight="700">${shortName}</text>`;
+      });
+
+      let clsPts = [];
+      dimKeys.forEach((dname, i) => {
+        const val = (dims[dname].class || 0) / 100;
+        const ang = angleSlice * i - Math.PI / 2;
+        clsPts.push(`${(cx + r * val * Math.cos(ang)).toFixed(1)},${(cy + r * val * Math.sin(ang)).toFixed(1)}`);
+      });
+      svg += `<polygon points="${clsPts.join(' ')}" fill="rgba(217,119,6,0.08)" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4,4"/>`;
+
+      let stuPts = [];
+      dimKeys.forEach((dname, i) => {
+        const val = (stu.subjects[sub].dimensions[dname] || 0) / 100;
+        const ang = angleSlice * i - Math.PI / 2;
+        stuPts.push(`${(cx + r * val * Math.cos(ang)).toFixed(1)},${(cy + r * val * Math.sin(ang)).toFixed(1)}`);
+      });
+      svg += `<polygon points="${stuPts.join(' ')}" fill="rgba(37,99,235,0.28)" stroke="#2563eb" stroke-width="2.5"/>`;
+
+      dimKeys.forEach((dname, i) => {
+        const val = (stu.subjects[sub].dimensions[dname] || 0) / 100;
+        const ang = angleSlice * i - Math.PI / 2;
+        svg += `<circle cx="${cx + r * val * Math.cos(ang)}" cy="${cy + r * val * Math.sin(ang)}" r="4" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>`;
+      });
+      svg += '</svg>';
+
+      svg += `
+        <div style="display:flex; justify-content:center; gap:1.25rem; font-size:0.8rem; font-weight:700; margin-top:0.25rem;">
+          <span style="color:#2563eb;">● 孩子表現</span>
+          <span style="color:#d97706;">--- 班級平均</span>
+        </div>
+      `;
+
+      let gridHtml = '<div class="dim-grid">';
+      dimKeys.forEach(dname => {
+        const sv = stu.subjects[sub].dimensions[dname] ?? 0;
+        const cv = dims[dname].class ?? 0;
+        const diff = sv - cv;
+        const diffStr = diff >= 0 ? `+${diff}%` : `${diff}%`;
+        const diffCol = diff >= 0 ? '#059669' : '#e11d48';
+        gridHtml += `
+          <div class="dim-item">
+            <span style="font-weight:600; color:#334155;">${dname}</span>
+            <span><strong style="color:#2563eb;">${sv}%</strong> <span style="color:${diffCol}; font-size:0.75rem; font-weight:700;">(${diffStr})</span></span>
+          </div>
+        `;
+      });
+      gridHtml += '</div>';
+
+      container.innerHTML = svg + gridHtml;
+    }
+
+    function switchWrongSub(sub, btn) {
+      document.querySelectorAll('#wrong-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderWrong(sub);
+    }
+
+    function renderWrong(sub) {
+      const container = document.getElementById('wrong-container');
+      const items = stu.subjects[sub].items;
+      const wrongs = items.filter(it => !it.correct);
+      if (wrongs.length === 0) {
+        container.innerHTML = `<div style="background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; padding:0.85rem; border-radius:0.5rem; font-weight:700; text-align:center;">🌟 本科全卷 100% 全對，表現非常出色！</div>`;
+        return;
+      }
+      let html = `<div style="font-size:0.85rem; color:#475569; margin-bottom:0.6rem;">${sub}共 ${items.length} 題，本次答錯 <strong>${wrongs.length}</strong> 題（建議搭配原試卷進行訂正）：</div><div class="wrong-list">`;
+      wrongs.forEach(w => {
+        html += `
+          <div class="wrong-row">
+            <span><strong>第 ${w.q} 題</strong> <span style="color:#64748b;">（向度：${w.dims.join('、')}）</span></span>
+            <span>孩子作答：<strong style="color:#e11d48;">${w.ans || '未答'}</strong> ｜ 正確答案：<strong style="color:#059669;">${w.key}</strong></span>
+          </div>
+        `;
+      });
+      html += '</div>';
+      container.innerHTML = html;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderKPI();
+      renderRadar('國語文');
+      renderWrong('國語文');
+      document.getElementById('advice-box').textContent = DATA.parent_advice;
+    });
+  </script>
+</body>
+</html>

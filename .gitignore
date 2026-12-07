@@ -1,6 +1,10 @@
 # Ignore all raw data files containing personal names
 *.pdf
 *.xlsx
+原始資料/
+
+# Ignore local teacher mapping tables containing student names
+家長成績單網址對照表*
 
 # Ignore temporary scripts and intermediate images
 *.py
