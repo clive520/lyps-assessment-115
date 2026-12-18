@@ -1052,38 +1052,98 @@
       renderDimensionBars();
     }
 
-    // 1. 三方常模直條圖
+    // 1. 三方常模分組橫向長條圖
     function renderBenchmarkBarChart() {
       const container = document.getElementById('chart-benchmark');
       const subjects = ['國語文', '數學', '英語文'];
-      
-      let html = '<div style="display: flex; flex-direction: column; gap: 1rem; padding: 0.5rem 0;">';
-      
-      subjects.forEach(sub => {
+
+      let html = `
+        <div style="display: flex; flex-direction: column; gap: 0.9rem; padding: 0.25rem 0;">
+          <!-- 頂部單一集中圖例 -->
+          <div style="display: flex; justify-content: flex-end; align-items: center; gap: 1.1rem; font-size: 0.78rem; font-weight: 600; color: #475569; padding-bottom: 0.25rem; border-bottom: 1px solid #f1f5f9;">
+            <span style="display: inline-flex; align-items: center; gap: 5px;">
+              <span style="width: 11px; height: 11px; background: #2563eb; border-radius: 3px; display: inline-block;"></span> 鹿陽國小
+            </span>
+            <span style="display: inline-flex; align-items: center; gap: 5px;">
+              <span style="width: 11px; height: 11px; background: #f59e0b; border-radius: 3px; display: inline-block;"></span> 臺中市平均
+            </span>
+            <span style="display: inline-flex; align-items: center; gap: 5px;">
+              <span style="width: 11px; height: 11px; background: #10b981; border-radius: 3px; display: inline-block;"></span> 全國平均
+            </span>
+          </div>
+      `;
+
+      const renderBarRow = (label, val, color, isSchool, gapText) => {
+        const barRadius = '0 4px 4px 0';
+        const valColor = isSchool ? '#1d4ed8' : '#475569';
+        const labelWeight = isSchool ? '700' : '500';
+        const labelColor = isSchool ? '#0f172a' : '#64748b';
+        const barHeight = isSchool ? '18px' : '14px';
+
+        return `
+          <div style="display: flex; align-items: center; gap: 8px; height: 22px;">
+            <div style="width: 66px; flex-shrink: 0; font-size: 0.76rem; font-weight: ${labelWeight}; color: ${labelColor}; text-align: right;">
+              ${label}
+            </div>
+            <div style="flex: 1; position: relative; height: 100%; display: flex; align-items: center;">
+              <!-- 垂直格線 0, 25, 50, 75, 100 -->
+              <div style="position: absolute; left: 0%; top: -4px; bottom: -4px; border-left: 1px solid #cbd5e1; pointer-events: none;"></div>
+              <div style="position: absolute; left: 25%; top: -4px; bottom: -4px; border-left: 1px dashed #e2e8f0; pointer-events: none;"></div>
+              <div style="position: absolute; left: 50%; top: -4px; bottom: -4px; border-left: 1px dashed #e2e8f0; pointer-events: none;"></div>
+              <div style="position: absolute; left: 75%; top: -4px; bottom: -4px; border-left: 1px dashed #e2e8f0; pointer-events: none;"></div>
+              <div style="position: absolute; left: 100%; top: -4px; bottom: -4px; border-left: 1px dashed #e2e8f0; pointer-events: none;"></div>
+
+              <!-- 長條本體 -->
+              <div style="width: ${val}%; height: ${barHeight}; background: ${color}; border-radius: ${barRadius}; transition: width 0.4s ease; z-index: 2;"></div>
+              <!-- 右側百分比數值 -->
+              <span style="margin-left: 6px; font-size: 0.78rem; font-weight: ${isSchool ? '800' : '700'}; color: ${valColor}; z-index: 2; white-space: nowrap;">
+                ${val}%
+              </span>
+            </div>
+            <div style="width: 152px; flex-shrink: 0; text-align: right;">
+              ${gapText ? `<span class="badge-diff-pos" style="font-size: 0.71rem; padding: 0.15rem 0.45rem; white-space: nowrap;">${gapText}</span>` : ''}
+            </div>
+          </div>
+        `;
+      };
+
+      subjects.forEach((sub, idx) => {
         const b = APP_DATA.benchmarks[sub].overall;
+        const diffCity = b.school - b.city;
+        const diffTotal = b.school - b.total;
+        const citySign = diffCity >= 0 ? `+${diffCity}%` : `${diffCity}%`;
+        const totalSign = diffTotal >= 0 ? `+${diffTotal}%` : `${diffTotal}%`;
+        const gapLabel = `領先縣市 ${citySign} / 全國 ${totalSign}`;
+
         html += `
-          <div>
-            <div style="display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; margin-bottom: 0.25rem;">
-              <span>${sub}</span>
-              <span style="color: var(--primary); font-size: 0.85rem;">鹿陽 ${b.school}% ｜ 臺中市 ${b.city}% ｜ 全國 ${b.total}%</span>
+          <div style="padding: 0.45rem 0.5rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px;">
+            <div style="font-size: 0.88rem; font-weight: 800; color: #0f172a; margin-bottom: 0.35rem; padding-left: 4px;">
+              ${sub}
             </div>
-            <div style="display: flex; height: 26px; border-radius: 4px; overflow: hidden; background: #e2e8f0; position: relative;">
-              <div style="position: absolute; left: 0; top: 0; bottom: 0; width: ${b.school}%; background: #2563eb; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; color: white; font-size: 0.75rem; font-weight: 700;">
-                鹿陽 ${b.school}%
-              </div>
-              <div style="position: absolute; left: ${b.city}%; top: 0; bottom: 0; width: 3px; background: #ef4444; z-index: 10;" title="臺中市平均 ${b.city}%"></div>
-              <div style="position: absolute; left: ${b.total}%; top: 0; bottom: 0; width: 3px; background: #10b981; z-index: 10;" title="全國總平均 ${b.total}%"></div>
-            </div>
-            <div style="display: flex; justify-content: flex-end; gap: 1rem; font-size: 0.72rem; color: #64748b; margin-top: 0.15rem;">
-              <span style="display: flex; align-items: center; gap: 3px;"><span style="display:inline-block; width:8px; height:8px; background:#2563eb; border-radius:2px;"></span> 鹿陽國小</span>
-              <span style="display: flex; align-items: center; gap: 3px;"><span style="display:inline-block; width:8px; height:8px; background:#ef4444; border-radius:2px;"></span> 臺中市平均 (${b.city}%)</span>
-              <span style="display: flex; align-items: center; gap: 3px;"><span style="display:inline-block; width:8px; height:8px; background:#10b981; border-radius:2px;"></span> 全國平均 (${b.total}%)</span>
+            <div style="display: flex; flex-direction: column; gap: 3px;">
+              ${renderBarRow('鹿陽國小', b.school, '#2563eb', true, gapLabel)}
+              ${renderBarRow('臺中市', b.city, '#f59e0b', false, '')}
+              ${renderBarRow('全國平均', b.total, '#10b981', false, '')}
             </div>
           </div>
         `;
       });
-      
-      html += '</div>';
+
+      // 底部刻度標籤列 (對齊中間 track 區域)
+      html += `
+        <div style="display: flex; align-items: center; gap: 8px; margin-top: -0.35rem;">
+          <div style="width: 66px; flex-shrink: 0;"></div>
+          <div style="flex: 1; position: relative; height: 16px; font-size: 0.7rem; color: #94a3b8; font-weight: 600;">
+            <span style="position: absolute; left: 0%; transform: translateX(-50%);">0%</span>
+            <span style="position: absolute; left: 25%; transform: translateX(-50%);">25%</span>
+            <span style="position: absolute; left: 50%; transform: translateX(-50%);">50%</span>
+            <span style="position: absolute; left: 75%; transform: translateX(-50%);">75%</span>
+            <span style="position: absolute; left: 100%; transform: translateX(-100%);">100%</span>
+          </div>
+          <div style="width: 152px; flex-shrink: 0;"></div>
+        </div>
+      </div>`;
+
       container.innerHTML = html;
     }
 
